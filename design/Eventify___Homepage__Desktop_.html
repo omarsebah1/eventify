@@ -1,0 +1,454 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eventify — Discover Events</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="e3f210838651f426===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'limestone': '#F3F0E8',
+        'deep-petrol': '#203B3A',
+        'terracotta': '#C66B4E',
+        'terracotta-ink': '#97472D',
+        'eucalyptus': '#C7D0C2',
+        'charcoal': '#272B29',
+        'primary': '#203B3A',
+        'on-primary': '#F3F0E8',
+        'secondary': '#C66B4E',
+        'on-secondary': '#1C1C17',
+        'tertiary': '#C7D0C2',
+        'on-tertiary': '#203B3A',
+        'surface': '#F3F0E8',
+        'on-surface': '#272B29',
+        'surface-container-low': '#FFFFFF',
+        'surface-container': '#E5E2DA',
+        'surface-container-high': '#C7D0C2',
+        'on-surface-variant': '#474741',
+        'outline': '#787771',
+        'outline-variant': '#C9C6BF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '2px',
+        'sm': '4px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin-mobile': '20px',
+        'page-margin-desktop': '48px',
+      },
+      fontFamily: {
+        'display': ['"DM Serif Display"', 'sans-serif'],
+        'headline': ['"DM Serif Display"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '68px', letterSpacing: '-0.75px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.4px', fontWeight: '400' }],
+        'display-md': ['44px', { lineHeight: '50px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-md-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '400' }],
+        'headline-md': ['26px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '400' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.15px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.6px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-tertiary selection:text-on-tertiary">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- GLOBAL NAVIGATION -->
+    <header class="border-b border-outline-variant bg-surface">
+      <div class="max-w-[1280px] mx-auto px-page-margin-mobile md:px-page-margin-desktop py-5 grid grid-cols-12 items-center gap-gutter-md md:gap-gutter-lg">
+        <div class="col-span-6 md:col-span-4 flex items-center">
+          <a href="../eventify-home-desktop/EventifyHomeDesktop.html" class="font-display text-headline-md text-on-surface tracking-tight min-w-0">
+            <span data-design-text-token="headline-md">Eventify</span>
+          </a>
+        </div>
+
+        <nav aria-label="Primary navigation" class="hidden md:flex md:col-span-5 justify-center">
+          <ul data-component-id="list-interactive" data-component-type="list" data-component-variant="interactive" class="flex items-center gap-gutter-xl">
+            <li>
+              <a href="../eventify-home-desktop/EventifyHomeDesktop.html" aria-current="page" class="font-label text-label-lg text-on-surface border-b-2 border-secondary pb-1.5 transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">Discover</span>
+              </a>
+            </li>
+            <li>
+              <a href="#categories" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface pb-1.5 border-b-2 border-transparent transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">Categories</span>
+              </a>
+            </li>
+            <li>
+              <a href="../eventify-my-bookings/MyBookings.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface pb-1.5 border-b-2 border-transparent transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">My Bookings</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+
+        <div class="col-span-6 md:col-span-3 flex items-center justify-end gap-gutter-md">
+          <a href="../eventify-my-bookings/MyBookings.html" class="md:hidden font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">My Bookings</a>
+          <button id="mobile-menu-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle navigation menu" aria-expanded="false" class="md:hidden inline-flex items-center justify-center w-9 h-9 bg-surface-container-low text-on-surface border border-outline-variant rounded-sm">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+          </button>
+          <span class="hidden md:inline font-label text-label-md text-on-surface-variant tabular-nums whitespace-nowrap" data-design-text-token="label-md">Dec 2026</span>
+        </div>
+      </div>
+
+      <nav id="mobile-drawer" aria-label="Mobile navigation" class="hidden md:hidden border-t border-outline-variant px-page-margin-mobile py-4 bg-surface-container-low">
+        <ul class="flex flex-col gap-gutter-sm">
+          <li><a href="../eventify-home-desktop/EventifyHomeDesktop.html" aria-current="page" class="block py-1.5 font-label text-label-lg text-on-surface border-l-2 border-secondary pl-3" data-design-text-token="label-lg">Discover</a></li>
+          <li><a href="#categories" class="block py-1.5 font-label text-label-lg text-on-surface-variant pl-3" data-design-text-token="label-lg">Categories</a></li>
+          <li><a href="../eventify-my-bookings/MyBookings.html" class="block py-1.5 font-label text-label-lg text-on-surface-variant pl-3" data-design-text-token="label-lg">My Bookings</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="discover" class="flex-1">
+
+      <!-- HERO: Asymmetrical Editorial Composition -->
+      <section class="max-w-[1280px] mx-auto px-page-margin-mobile md:px-page-margin-desktop pt-section-sm pb-section-lg">
+        <div class="grid grid-cols-12 gap-gutter-lg items-center">
+
+          <!-- Left Column (7 cols) -->
+          <div class="col-span-12 lg:col-span-7 lg:pr-gutter-xl flex flex-col gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-md">
+              <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance">Find your next experience.</h1>
+              <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant text-pretty max-w-prose">Discover gatherings, ideas, and experiences worth showing up for.</p>
+            </div>
+
+            <!-- Functional Event Search Field & Button -->
+            <form id="hero-search-form" class="mt-gutter-sm bg-surface-container-low border border-outline-variant rounded-sm p-2 grid grid-cols-12 gap-2 items-center" onsubmit="event.preventDefault(); handleSearch();">
+              <label class="col-span-12 sm:col-span-9 flex items-center gap-2.5 px-3 py-2">
+                <span class="material-symbols-outlined text-outline text-title-md" aria-hidden="true">search</span>
+                <input id="search-query" type="search" placeholder="Search events, workshops, or cities..." aria-label="Search events" class="w-full bg-transparent border-0 p-0 text-on-surface placeholder:text-outline font-body text-body-md focus:ring-0 focus:outline-none">
+              </label>
+
+              <div class="col-span-12 sm:col-span-3 flex justify-end">
+                <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center px-5 py-3 bg-secondary text-on-secondary rounded-sm font-label text-label-lg whitespace-nowrap transition-colors duration-state-change ease-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <span data-design-text-token="label-lg">Search</span>
+                </button>
+              </div>
+            </form>
+
+            <p id="search-feedback" class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+              7 curated events open for booking in December 2026.
+            </p>
+          </div>
+
+          <!-- Right Column (5 cols): Single Large Authentic Event Photograph -->
+          <div class="col-span-12 lg:col-span-5">
+            <figure class="flex flex-col gap-gutter-sm">
+              <div class="overflow-hidden rounded-xs bg-surface-container border border-outline-variant">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAJ-uxRgtVgUkrg_HgeyOiP3G0FXrRngVhwAsWe_sNpXyqNK7TCtYK9q0AN4ehX4fsRrt1GIaBBAEKreROh3Gr3gaxcPyPVckBedbYhYomUEU0XN2mKA2tUhIMMR3cW5paJpWLCXROhXXyzbZqsnGsq5MGXzLLS1B2EJwCAK4lec_VFMTS6OaVcpjdY0hQiB124cJK6c5gNaqCtVDq9itp7oNC09nvPmg6jCAm0oMYzLZLaox8mFq8" alt="Diverse young professionals conversing at an evening design and technology salon" class="w-full aspect-[3/4] max-h-[520px] object-cover object-center block" data-stitch-original-src="212d41b1c8dfdf04===../../images/hero_gathering.jpg">
+              </div>
+              <figcaption class="flex items-center justify-between pt-1">
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                  Evening Design &amp; Tech Salon
+                </span>
+                <span class="font-label text-label-md text-on-surface tabular-nums whitespace-nowrap" data-design-text-token="label-md">
+                  December 2026
+                </span>
+              </figcaption>
+            </figure>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- CATEGORIES: Compact Selector -->
+      <section id="categories" class="max-w-[1280px] mx-auto px-page-margin-mobile md:px-page-margin-desktop pb-section-sm">
+        <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
+          <div role="tablist" aria-label="Event categories" class="flex items-center gap-gutter-xl border-b border-outline-variant overflow-x-auto">
+            <button role="tab" data-category="all" aria-selected="true" tabindex="0" class="category-tab pb-3.5 border-b-2 border-secondary text-on-surface font-label text-label-lg whitespace-nowrap transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">All Events</span>
+            </button>
+            <button role="tab" data-category="technology" aria-selected="false" tabindex="-1" class="category-tab pb-3.5 border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-lg whitespace-nowrap transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">Technology</span>
+            </button>
+            <button role="tab" data-category="workshops" aria-selected="false" tabindex="-1" class="category-tab pb-3.5 border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-lg whitespace-nowrap transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">Workshops</span>
+            </button>
+            <button role="tab" data-category="business" aria-selected="false" tabindex="-1" class="category-tab pb-3.5 border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-lg whitespace-nowrap transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">Business</span>
+            </button>
+            <button role="tab" data-category="art" aria-selected="false" tabindex="-1" class="category-tab pb-3.5 border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-lg whitespace-nowrap transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">Art &amp; Culture</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- FEATURED EVENTS: "Events worth your time" -->
+      <section class="max-w-[1280px] mx-auto px-page-margin-mobile md:px-page-margin-desktop pb-section-lg">
+        <div class="grid grid-cols-12 items-center gap-gutter-md md:gap-gutter-lg mb-gutter-xl">
+          <div class="col-span-12 md:col-span-8">
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface" data-design-text-token="headline-lg">
+              Events worth your time
+            </h2>
+          </div>
+          <div class="col-span-12 md:col-span-4 md:text-right">
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+              Three featured gatherings
+            </span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-12 gap-gutter-lg items-start">
+
+          <!-- Event 1: Creative Minds Meetup (6 cols, 4:3) -->
+          <article data-cat="technology" class="event-item col-span-12 lg:col-span-6 flex flex-col gap-gutter-md group">
+            <a href="../eventify-event-details/EventDetails.html" class="block overflow-hidden rounded-xs bg-surface-container border border-outline-variant">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrC0m9w2SvgR0znWJ2IvEy4dH5dYEtY76koxOhbzmpisXS0XyBgk0N829YCQ-NfcM-gu35vS-mQrt2iW2pm0PhWzTHR5vaku5P79V8TIr36dhom0Mg_hqEuZK7gaKIlGVxraJ_3KgdN8fYNFUSiWwplYvQAcfOON6vAia24fmpkfbJM9t_rDmkT_4h3Tdq0qi-7dYEWvcss3ZaWKVd0WpyltoSmP4Lkh6eASpon_j4KzTNkkxBobCNWOy2qnOgjhhpbj" alt="Developers and designers collaborating at Creative Minds Meetup" class="w-full aspect-[4/3] object-cover block transition-transform duration-surface-enter ease-surface-enter group-hover:scale-[1.02]" data-stitch-original-src="88230c48cdd3300f===../../images/featured_creative_minds.jpg">
+            </a>
+            <div class="flex flex-col gap-2">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-md text-terracotta-ink uppercase tracking-wider" data-design-text-token="label-md">Technology</span>
+                <span class="font-label text-label-md text-on-surface-variant tabular-nums" data-design-text-token="label-md">December 12, 2026</span>
+              </div>
+              <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">
+                <a href="../eventify-event-details/EventDetails.html" class="hover:text-primary transition-colors duration-state-change">Creative Minds Meetup</a>
+              </h3>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty max-w-prose" data-design-text-token="body-md">
+                An inspiring gathering for developers, designers, and creative thinkers to share ideas and explore the future of technology.
+              </p>
+              <div class="pt-2 flex items-center justify-between border-t border-outline-variant">
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Gaza City</span>
+                <span class="font-label text-label-lg text-on-surface tabular-nums" data-design-text-token="label-lg">$10</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Event 2: Design Beyond Borders (3 cols, 3:4 portrait) -->
+          <article data-cat="art" class="event-item col-span-12 md:col-span-6 lg:col-span-3 flex flex-col gap-gutter-md group">
+            <a href="../eventify-event-details/EventDetails.html" class="block overflow-hidden rounded-xs bg-surface-container border border-outline-variant">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrD9T6nghYFxPEuwZxpT91RSP7y_yDwORTBS3E9as3MKIEiGfD-GsBr_kP7QfCxrx4oZcfkpVRe6Uj13Fv-IwXtjVOwKaHYuVxcm-Qc-UbUSQA_AJ3u3vrRp0nuaao1k5NhQv_DZfVVr2vIyQSYy8cHh35kRDRtfJwt6IXZyaVo0tSBun26ZTQXDSdae-AgV5ZcnjR4ATG_v2jOtPyAJYPFDtbF5A4aY9ktvf-_7x65-CGc56pG6hXRRk18GNA-GOVXa" alt="Visitors viewing contemporary prints at Design Beyond Borders exhibition" class="w-full aspect-[3/4] object-cover block transition-transform duration-surface-enter ease-surface-enter group-hover:scale-[1.02]" data-stitch-original-src="6e595125a1e02c11===../../images/featured_design_borders.jpg">
+            </a>
+            <div class="flex flex-col gap-2">
+              <span class="font-label text-label-md text-terracotta-ink uppercase tracking-wider" data-design-text-token="label-md">Art &amp; Culture</span>
+              <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">
+                <a href="../eventify-event-details/EventDetails.html" class="hover:text-primary transition-colors duration-state-change">Design Beyond Borders</a>
+              </h3>
+              <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">December 18, 2026</span>
+              <div class="pt-2 flex items-center justify-between border-t border-outline-variant">
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Ramallah</span>
+                <span class="font-label text-label-lg text-on-surface tabular-nums" data-design-text-token="label-lg">$15</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Event 3: The Startup Gathering (3 cols, 16:9 + Eucalyptus note) -->
+          <article data-cat="business" class="event-item col-span-12 md:col-span-6 lg:col-span-3 flex flex-col gap-gutter-md group">
+            <a href="../eventify-event-details/EventDetails.html" class="block overflow-hidden rounded-xs bg-surface-container border border-outline-variant">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCz6yR5kaaVSD4hjEpzl2UhOj9xgIS2t0QRS1dZnqT4OkTjc_c71w_eRsZNemDFHexa3I6BOX1VuurMss9S19R6mrvpBhYOXSDZCrLkTv2YcwopfiyJnwQmfH0owJuzxo6GC7vZux6uKOwrxWusfdVRNzTb7XglvllQ6uXY1aF5ofiHAxCSvvBQ2ItbjV_rsYznGbASMKxpeTkkqpptVlZSCl2ebaZbunGK0XIjhsSevF1fYATQ-R5mguQYnMXhFmuBjgUc" alt="Independent founder speaking at The Startup Gathering" class="w-full aspect-[16/9] object-cover block transition-transform duration-surface-enter ease-surface-enter group-hover:scale-[1.02]" data-stitch-original-src="a34909fabae14b92===../../images/featured_startup_gathering.jpg">
+            </a>
+            <div class="flex flex-col gap-2 bg-tertiary p-gutter-md rounded-xs">
+              <span class="font-label text-label-md text-on-tertiary uppercase tracking-wider" data-design-text-token="label-md">Business</span>
+              <h3 class="font-headline text-headline-sm text-on-tertiary" data-design-text-token="headline-sm">
+                <a href="../eventify-event-details/EventDetails.html" class="hover:underline">The Startup Gathering</a>
+              </h3>
+              <span class="font-body text-body-sm text-on-tertiary tabular-nums" data-design-text-token="body-sm">December 22, 2026</span>
+              <div class="pt-2 mt-1 flex items-center justify-between border-t border-outline-variant">
+                <span class="font-body text-body-sm text-on-tertiary" data-design-text-token="body-sm">Online</span>
+                <span class="font-label text-label-lg text-on-tertiary tabular-nums" data-design-text-token="label-lg">$8</span>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- UPCOMING EVENTS: Clean Editorial List -->
+      <section class="max-w-[1280px] mx-auto px-page-margin-mobile md:px-page-margin-desktop pb-section-lg">
+        <div class="grid grid-cols-12 items-center gap-gutter-md md:gap-gutter-lg mb-gutter-lg">
+          <div class="col-span-12 md:col-span-8">
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface" data-design-text-token="headline-lg">
+              Upcoming events
+            </h2>
+          </div>
+          <div class="col-span-12 md:col-span-4 md:text-right">
+            <span class="font-label text-label-md text-on-surface-variant tabular-nums" data-design-text-token="label-md">
+              December 2026 – January 2027
+            </span>
+          </div>
+        </div>
+
+        <ul data-component-id="list-trailing-action" data-component-type="list" data-component-variant="with-trailing-action" class="divide-y divide-outline-variant border-y border-outline-variant">
+          <li data-cat="workshops" class="event-item py-5 grid grid-cols-12 items-center gap-gutter-md md:gap-gutter-lg hover:bg-surface-container-low transition-colors duration-state-change px-2 -mx-2">
+            <div class="col-span-6 md:col-span-3">
+              <span class="font-label text-label-md text-on-surface tabular-nums" data-design-text-token="label-md">December 26, 2026</span>
+            </div>
+            <div class="col-span-12 md:col-span-4 order-first md:order-none">
+              <a href="../eventify-event-details/EventDetails.html" class="font-title text-title-lg text-on-surface hover:text-primary" data-design-text-token="title-lg">Typography &amp; Editorial Grid Workshop</a>
+            </div>
+            <div class="col-span-6 md:col-span-3">
+              <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Workshops</span>
+            </div>
+            <div class="col-span-12 md:col-span-2 md:text-right">
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Gaza City</span>
+            </div>
+          </li>
+
+          <li data-cat="technology" class="event-item py-5 grid grid-cols-12 items-center gap-gutter-md md:gap-gutter-lg hover:bg-surface-container-low transition-colors duration-state-change px-2 -mx-2">
+            <div class="col-span-6 md:col-span-3">
+              <span class="font-label text-label-md text-on-surface tabular-nums" data-design-text-token="label-md">December 29, 2026</span>
+            </div>
+            <div class="col-span-12 md:col-span-4 order-first md:order-none">
+              <a href="../eventify-event-details/EventDetails.html" class="font-title text-title-lg text-on-surface hover:text-primary" data-design-text-token="title-lg">Open Source Frontend Roundtable</a>
+            </div>
+            <div class="col-span-6 md:col-span-3">
+              <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Technology</span>
+            </div>
+            <div class="col-span-12 md:col-span-2 md:text-right">
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Online</span>
+            </div>
+          </li>
+
+          <li data-cat="art" class="event-item py-5 grid grid-cols-12 items-center gap-gutter-md md:gap-gutter-lg hover:bg-surface-container-low transition-colors duration-state-change px-2 -mx-2">
+            <div class="col-span-6 md:col-span-3">
+              <span class="font-label text-label-md text-on-surface tabular-nums" data-design-text-token="label-md">January 4, 2027</span>
+            </div>
+            <div class="col-span-12 md:col-span-4 order-first md:order-none">
+              <a href="../eventify-event-details/EventDetails.html" class="font-title text-title-lg text-on-surface hover:text-primary" data-design-text-token="title-lg">Independent Film &amp; Sound Evening</a>
+            </div>
+            <div class="col-span-6 md:col-span-3">
+              <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Art &amp; Culture</span>
+            </div>
+            <div class="col-span-12 md:col-span-2 md:text-right">
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Ramallah</span>
+            </div>
+          </li>
+
+          <li data-cat="business" class="event-item py-5 grid grid-cols-12 items-center gap-gutter-md md:gap-gutter-lg hover:bg-surface-container-low transition-colors duration-state-change px-2 -mx-2">
+            <div class="col-span-6 md:col-span-3">
+              <span class="font-label text-label-md text-on-surface tabular-nums" data-design-text-token="label-md">January 9, 2027</span>
+            </div>
+            <div class="col-span-12 md:col-span-4 order-first md:order-none">
+              <a href="../eventify-event-details/EventDetails.html" class="font-title text-title-lg text-on-surface hover:text-primary" data-design-text-token="title-lg">Bootstrapped Product Craft Forum</a>
+            </div>
+            <div class="col-span-6 md:col-span-3">
+              <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Business</span>
+            </div>
+            <div class="col-span-12 md:col-span-2 md:text-right">
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Amman</span>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+    </main>
+
+    <!-- GLOBAL FOOTER -->
+    <footer class="border-t border-outline-variant bg-surface">
+      <div class="max-w-[1280px] mx-auto px-page-margin-mobile md:px-page-margin-desktop py-8 grid grid-cols-12 items-center gap-gutter-md md:gap-gutter-lg">
+        <div class="col-span-12 md:col-span-4">
+          <span class="font-display text-headline-sm text-on-surface" data-design-text-token="headline-sm">Eventify</span>
+        </div>
+        <div class="col-span-12 md:col-span-4 flex md:justify-center gap-gutter-lg">
+          <a href="../eventify-home-desktop/EventifyHomeDesktop.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change" data-design-text-token="body-sm">Discover</a>
+          <a href="../eventify-my-bookings/MyBookings.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change" data-design-text-token="body-sm">My Bookings</a>
+        </div>
+        <div class="col-span-12 md:col-span-4 md:text-right">
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">© 2026 Omar Sebah. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const drawer = document.getElementById('mobile-drawer');
+    if (menuBtn && drawer) {
+      menuBtn.addEventListener('click', () => {
+        const open = drawer.classList.toggle('hidden') === false;
+        menuBtn.setAttribute('aria-expanded', String(open));
+      });
+    }
+
+    const tabs = document.querySelectorAll('.category-tab');
+    const items = document.querySelectorAll('.event-item');
+    const feedback = document.getElementById('search-feedback');
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        const cat = tab.dataset.category;
+        tabs.forEach(t => {
+          const active = t === tab;
+          t.setAttribute('aria-selected', String(active));
+          t.setAttribute('tabindex', active ? '0' : '-1');
+          t.classList.toggle('border-secondary', active);
+          t.classList.toggle('text-on-surface', active);
+          t.classList.toggle('border-transparent', !active);
+          t.classList.toggle('text-on-surface-variant', !active);
+        });
+
+        let visibleCount = 0;
+        items.forEach(item => {
+          const show = cat === 'all' || item.dataset.cat === cat;
+          item.classList.toggle('hidden', !show);
+          if (show) visibleCount++;
+        });
+        feedback.textContent = `${visibleCount} curated event${visibleCount === 1 ? '' : 's'} shown.`;
+      });
+    });
+
+    function handleSearch() {
+      const q = (document.getElementById('search-query').value || '').trim().toLowerCase();
+      let visibleCount = 0;
+      items.forEach(item => {
+        const show = !q || item.textContent.toLowerCase().includes(q);
+        item.classList.toggle('hidden', !show);
+        if (show) visibleCount++;
+      });
+      feedback.textContent = q
+        ? `${visibleCount} result${visibleCount === 1 ? '' : 's'} matching "${q}".`
+        : '7 curated events open for booking in December 2026.';
+    }
+  </script>
+
+
+</body></html>

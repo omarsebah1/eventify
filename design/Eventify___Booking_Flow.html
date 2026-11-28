@@ -1,0 +1,444 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Complete Your Booking — Eventify</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="e3f210838651f426===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'limestone': '#F3F0E8',
+        'deep-petrol': '#203B3A',
+        'terracotta': '#C66B4E',
+        'terracotta-ink': '#97472D',
+        'eucalyptus': '#C7D0C2',
+        'charcoal': '#272B29',
+        'primary': '#203B3A',
+        'on-primary': '#F3F0E8',
+        'secondary': '#C66B4E',
+        'on-secondary': '#1C1C17',
+        'tertiary': '#C7D0C2',
+        'on-tertiary': '#203B3A',
+        'surface': '#F3F0E8',
+        'on-surface': '#272B29',
+        'surface-container-low': '#FFFFFF',
+        'surface-container': '#E5E2DA',
+        'surface-container-high': '#C7D0C2',
+        'on-surface-variant': '#474741',
+        'outline': '#787771',
+        'outline-variant': '#C9C6BF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '2px',
+        'sm': '4px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin-mobile': '20px',
+        'page-margin-desktop': '48px',
+      },
+      fontFamily: {
+        'display': ['"DM Serif Display"', 'sans-serif'],
+        'headline': ['"DM Serif Display"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '68px', letterSpacing: '-0.75px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.4px', fontWeight: '400' }],
+        'display-md': ['44px', { lineHeight: '50px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-md-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '400' }],
+        'headline-md': ['26px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '400' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.15px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.6px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-tertiary selection:text-on-tertiary">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- GLOBAL NAVIGATION -->
+    <header class="border-b border-outline-variant bg-surface">
+      <div class="max-w-[1280px] mx-auto px-page-margin-mobile md:px-page-margin-desktop py-5 grid grid-cols-12 items-center gap-gutter-md md:gap-gutter-lg">
+        <div class="col-span-6 md:col-span-4 flex items-center">
+          <a href="../eventify-home-desktop/EventifyHomeDesktop.html" class="font-display text-headline-md text-on-surface tracking-tight min-w-0">
+            <span data-design-text-token="headline-md">Eventify</span>
+          </a>
+        </div>
+
+        <nav aria-label="Primary navigation" class="hidden md:flex md:col-span-5 justify-center">
+          <ul data-component-id="list-interactive" data-component-type="list" data-component-variant="interactive" class="flex items-center gap-gutter-xl">
+            <li>
+              <a href="../eventify-home-desktop/EventifyHomeDesktop.html" class="font-label text-label-lg text-on-surface border-b-2 border-secondary pb-1.5 transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Discover</span>
+              </a>
+            </li>
+            <li>
+              <a href="../eventify-home-desktop/EventifyHomeDesktop.html#categories" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface pb-1.5 border-b-2 border-transparent transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Categories</span>
+              </a>
+            </li>
+            <li>
+              <a href="../eventify-my-bookings/MyBookings.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface pb-1.5 border-b-2 border-transparent transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">My Bookings</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+
+        <div class="col-span-6 md:col-span-3 flex items-center justify-end gap-gutter-md">
+          <a href="../eventify-my-bookings/MyBookings.html" class="md:hidden font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">My Bookings</a>
+          <button id="mobile-menu-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle navigation menu" aria-expanded="false" class="md:hidden inline-flex items-center justify-center w-9 h-9 bg-surface-container-low text-on-surface border border-outline-variant rounded-sm">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+          </button>
+          <span class="hidden md:inline font-label text-label-md text-on-surface-variant tabular-nums whitespace-nowrap" data-design-text-token="label-md">Dec 2026</span>
+        </div>
+      </div>
+
+      <nav id="mobile-drawer" aria-label="Mobile navigation" class="hidden md:hidden border-t border-outline-variant px-page-margin-mobile py-4 bg-surface-container-low">
+        <ul class="flex flex-col gap-gutter-sm">
+          <li><a href="../eventify-home-desktop/EventifyHomeDesktop.html" class="block py-1.5 font-label text-label-lg text-on-surface border-l-2 border-secondary pl-3" data-design-text-token="label-lg">Discover</a></li>
+          <li><a href="../eventify-home-desktop/EventifyHomeDesktop.html#categories" class="block py-1.5 font-label text-label-lg text-on-surface-variant pl-3" data-design-text-token="label-lg">Categories</a></li>
+          <li><a href="../eventify-my-bookings/MyBookings.html" class="block py-1.5 font-label text-label-lg text-on-surface-variant pl-3" data-design-text-token="label-lg">My Bookings</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="flex-1">
+      <div class="max-w-[1280px] mx-auto px-page-margin-mobile md:px-page-margin-desktop pt-gutter-xl pb-section-lg">
+
+        <!-- Back Link + State Preview Switcher -->
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md mb-gutter-xl">
+          <a href="../eventify-event-details/EventDetails.html" class="inline-flex items-center gap-2 font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+            <span data-design-text-token="label-lg">Back to Event Details</span>
+          </a>
+
+          <div role="tablist" aria-label="Booking screen states" class="flex flex-wrap items-center gap-2 border border-outline-variant bg-surface-container-low p-1 rounded-sm">
+            <button type="button" data-state="default" class="state-btn px-3 py-1 rounded-xs font-label text-label-md bg-primary text-on-primary">
+              <span data-design-text-token="label-md">Default</span>
+            </button>
+            <button type="button" data-state="invalid" class="state-btn px-3 py-1 rounded-xs font-label text-label-md text-on-surface-variant hover:text-on-surface">
+              <span data-design-text-token="label-md">Invalid Form</span>
+            </button>
+            <button type="button" data-state="confirmed" class="state-btn px-3 py-1 rounded-xs font-label text-label-md text-on-surface-variant hover:text-on-surface">
+              <span data-design-text-token="label-md">Confirmed</span>
+            </button>
+            <button type="button" data-state="error" class="state-btn px-3 py-1 rounded-xs font-label text-label-md text-on-surface-variant hover:text-on-surface">
+              <span data-design-text-token="label-md">Booking Error</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- BOOKING FORM VIEW (Default / Invalid / Error states) -->
+        <div id="booking-form-view" class="grid grid-cols-12 gap-gutter-lg items-start">
+
+          <!-- Left Column (7 cols): Heading, Attendee Form, Ticket Quantity -->
+          <div class="col-span-12 lg:col-span-7 flex flex-col gap-gutter-xl">
+            <div class="flex flex-col gap-2">
+              <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-md" class="font-display text-display-md-mobile md:text-display-md text-on-surface">Complete Your Booking</h1>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                Enter your details below to reserve your seat. No payment card is required at this step.
+              </p>
+            </div>
+
+            <!-- Booking Error Banner (hidden by default) -->
+            <div id="booking-error-banner" role="alert" class="hidden border border-terracotta-ink bg-surface-container-low p-gutter-md rounded-sm flex items-start gap-3">
+              <span class="material-symbols-outlined text-terracotta-ink text-title-lg" aria-hidden="true">error_outline</span>
+              <div class="flex flex-col gap-1">
+                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">We couldn&#39;t complete your reservation</span>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                  The reservation service is temporarily unavailable. Please verify your connection and try again.
+                </p>
+              </div>
+            </div>
+
+            <form id="booking-form" class="bg-surface-container-low border border-outline-variant rounded-sm p-gutter-xl flex flex-col gap-gutter-xl" novalidate>
+
+              <!-- Attendee Details -->
+              <div class="flex flex-col gap-gutter-lg">
+                <h2 class="font-headline text-headline-sm text-on-surface border-b border-outline-variant pb-3" data-design-text-token="headline-sm">
+                  Attendee details
+                </h2>
+
+                <!-- Full Name -->
+                <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Full Name</span>
+                  <input id="full-name" type="text" placeholder="Omar Sebah" aria-describedby="name-error" class="w-full px-3.5 py-2.5 bg-surface-container-low text-on-surface placeholder:text-outline border border-outline-variant rounded-sm font-body text-body-md focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+                  <span id="name-error" role="alert" class="hidden font-body text-body-sm text-terracotta-ink" data-design-text-token="body-sm">
+                    Please enter your full name (at least 2 characters).
+                  </span>
+                </label>
+
+                <!-- Email Address -->
+                <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Email Address</span>
+                  <input id="email-address" type="email" inputmode="email" placeholder="omar@example.com" aria-describedby="email-error" class="w-full px-3.5 py-2.5 bg-surface-container-low text-on-surface placeholder:text-outline border border-outline-variant rounded-sm font-body text-body-md focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+                  <span id="email-error" role="alert" class="hidden font-body text-body-sm text-terracotta-ink" data-design-text-token="body-sm">
+                    Please enter a valid email address for your booking confirmation.
+                  </span>
+                </label>
+              </div>
+
+              <!-- Ticket Selection -->
+              <div class="flex flex-col gap-gutter-md">
+                <h2 class="font-headline text-headline-sm text-on-surface border-b border-outline-variant pb-3" data-design-text-token="headline-sm">
+                  Ticket selection
+                </h2>
+
+                <div class="flex items-center justify-between gap-gutter-md py-2">
+                  <div class="flex flex-col gap-0.5">
+                    <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">General Admission</span>
+                    <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">$10 per ticket · Min 1, Max 5</span>
+                  </div>
+
+                  <div class="inline-flex items-center border border-outline-variant rounded-sm bg-surface-container-low">
+                    <button id="qty-minus" type="button" aria-label="Decrease ticket quantity" class="w-10 h-10 inline-flex items-center justify-center text-on-surface hover:bg-surface-container disabled:opacity-40">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">remove</span>
+                    </button>
+                    <span id="qty-value" class="w-10 text-center font-label text-label-lg text-on-surface tabular-nums" data-design-text-token="label-lg">1</span>
+                    <button id="qty-plus" type="button" aria-label="Increase ticket quantity" class="w-10 h-10 inline-flex items-center justify-center text-on-surface hover:bg-surface-container disabled:opacity-40">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Main Action: Terracotta Confirm Booking -->
+              <div class="pt-gutter-sm flex flex-col gap-gutter-sm">
+                <button id="confirm-booking-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center px-6 py-3.5 bg-secondary text-on-secondary rounded-sm font-label text-label-lg whitespace-nowrap transition-colors duration-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <span data-design-text-token="label-lg">Confirm Booking</span>
+                </button>
+              </div>
+
+            </form>
+          </div>
+
+          <!-- Right Column (5 cols): Event Summary & Booking Summary -->
+          <aside class="col-span-12 lg:col-span-5 lg:pl-gutter-lg flex flex-col gap-gutter-lg">
+
+            <!-- Event Summary -->
+            <div class="bg-surface-container-low border border-outline-variant rounded-sm p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex items-start gap-gutter-md">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrC0m9w2SvgR0znWJ2IvEy4dH5dYEtY76koxOhbzmpisXS0XyBgk0N829YCQ-NfcM-gu35vS-mQrt2iW2pm0PhWzTHR5vaku5P79V8TIr36dhom0Mg_hqEuZK7gaKIlGVxraJ_3KgdN8fYNFUSiWwplYvQAcfOON6vAia24fmpkfbJM9t_rDmkT_4h3Tdq0qi-7dYEWvcss3ZaWKVd0WpyltoSmP4Lkh6eASpon_j4KzTNkkxBobCNWOy2qnOgjhhpbj" alt="Creative Minds Meetup thumbnail" class="w-24 h-24 object-cover rounded-xs border border-outline-variant shrink-0" data-stitch-original-src="88230c48cdd3300f===../../images/featured_creative_minds.jpg">
+                <div class="flex flex-col gap-1">
+                  <span class="font-label text-label-md text-terracotta-ink uppercase tracking-wider" data-design-text-token="label-md">Technology</span>
+                  <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Creative Minds Meetup</h2>
+                  <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">December 12, 2026 · 5:00 PM</span>
+                  <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Gaza City</span>
+                </div>
+              </div>
+
+              <!-- Booking Summary -->
+              <div class="border-t border-outline-variant pt-gutter-md flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between">
+                  <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Ticket quantity</span>
+                  <span id="summary-qty" class="font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">1</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Price per ticket</span>
+                  <span class="font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">$10</span>
+                </div>
+                <div class="border-t border-outline-variant pt-gutter-sm mt-1 flex items-baseline justify-between">
+                  <span class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Total price</span>
+                  <span id="summary-total" class="font-display text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">$10</span>
+                </div>
+              </div>
+            </div>
+
+          </aside>
+
+        </div>
+
+        <!-- SUCCESSFUL CONFIRMATION VIEW -->
+        <section id="booking-confirmed-view" class="hidden max-w-2xl mx-auto bg-surface-container-low border border-outline-variant rounded-sm p-gutter-xl flex flex-col gap-gutter-lg">
+          <div class="flex items-center gap-3">
+            <span class="w-9 h-9 rounded-sm bg-tertiary text-on-tertiary inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">check</span>
+            </span>
+            <span class="font-label text-label-md text-on-surface-variant uppercase tracking-wider" data-design-text-token="label-md">Reservation Confirmed</span>
+          </div>
+
+          <div class="flex flex-col gap-2">
+            <h1 class="font-display text-display-md-mobile md:text-display-md text-on-surface" data-design-text-token="display-md">
+              Your spot is confirmed!
+            </h1>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+              We&#39;ve reserved your seats and sent a copy of your pass to your email.
+            </p>
+          </div>
+
+          <dl class="divide-y divide-outline-variant border-y border-outline-variant">
+            <div class="py-3.5 flex items-center justify-between gap-4">
+              <dt class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Event</dt>
+              <dd class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Creative Minds Meetup</dd>
+            </div>
+            <div class="py-3.5 flex items-center justify-between gap-4">
+              <dt class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Booking reference</dt>
+              <dd class="font-label text-label-lg text-on-surface tabular-nums" data-design-text-token="label-lg">EVF-2026-8419</dd>
+            </div>
+            <div class="py-3.5 flex items-center justify-between gap-4">
+              <dt class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Number of tickets</dt>
+              <dd id="confirmed-qty" class="font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">1 ticket</dd>
+            </div>
+            <div class="py-3.5 flex items-center justify-between gap-4">
+              <dt class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Event date</dt>
+              <dd class="font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">December 12, 2026 · 5:00 PM</dd>
+            </div>
+          </dl>
+
+          <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+            <a href="../eventify-my-bookings/MyBookings.html" class="inline-flex items-center justify-center px-6 py-3 bg-primary text-on-primary rounded-sm font-label text-label-lg whitespace-nowrap hover:bg-charcoal transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">View My Bookings</span>
+            </a>
+            <a href="../eventify-home-desktop/EventifyHomeDesktop.html" class="inline-flex items-center justify-center px-5 py-3 bg-surface-container-low text-on-surface border border-outline-variant rounded-sm font-label text-label-lg whitespace-nowrap hover:border-primary transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Back to Discover</span>
+            </a>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- GLOBAL FOOTER -->
+    <footer class="border-t border-outline-variant bg-surface">
+      <div class="max-w-[1280px] mx-auto px-page-margin-mobile md:px-page-margin-desktop py-8 grid grid-cols-12 items-center gap-gutter-md md:gap-gutter-lg">
+        <div class="col-span-12 md:col-span-4">
+          <span class="font-display text-headline-sm text-on-surface" data-design-text-token="headline-sm">Eventify</span>
+        </div>
+        <div class="col-span-12 md:col-span-4 flex md:justify-center gap-gutter-lg">
+          <a href="../eventify-home-desktop/EventifyHomeDesktop.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change" data-design-text-token="body-sm">Discover</a>
+          <a href="../eventify-my-bookings/MyBookings.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change" data-design-text-token="body-sm">My Bookings</a>
+        </div>
+        <div class="col-span-12 md:col-span-4 md:text-right">
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">© 2026 Omar Sebah. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const drawer = document.getElementById('mobile-drawer');
+    if (menuBtn && drawer) {
+      menuBtn.addEventListener('click', () => {
+        const open = drawer.classList.toggle('hidden') === false;
+        menuBtn.setAttribute('aria-expanded', String(open));
+      });
+    }
+
+    let qty = 1;
+    const qtyVal = document.getElementById('qty-value');
+    const summaryQty = document.getElementById('summary-qty');
+    const summaryTotal = document.getElementById('summary-total');
+    const confirmedQty = document.getElementById('confirmed-qty');
+    const minusBtn = document.getElementById('qty-minus');
+    const plusBtn = document.getElementById('qty-plus');
+
+    function updateQty(next) {
+      qty = Math.max(1, Math.min(5, next));
+      qtyVal.textContent = String(qty);
+      summaryQty.textContent = String(qty);
+      summaryTotal.textContent = `$${qty * 10}`;
+      confirmedQty.textContent = `${qty} ticket${qty === 1 ? '' : 's'}`;
+      minusBtn.disabled = qty <= 1;
+      plusBtn.disabled = qty >= 5;
+    }
+    minusBtn.addEventListener('click', () => updateQty(qty - 1));
+    plusBtn.addEventListener('click', () => updateQty(qty + 1));
+    updateQty(1);
+
+    const formView = document.getElementById('booking-form-view');
+    const confirmedView = document.getElementById('booking-confirmed-view');
+    const errorBanner = document.getElementById('booking-error-banner');
+    const nameInput = document.getElementById('full-name');
+    const emailInput = document.getElementById('email-address');
+    const nameError = document.getElementById('name-error');
+    const emailError = document.getElementById('email-error');
+    const stateBtns = document.querySelectorAll('.state-btn');
+
+    function setScreenState(state) {
+      stateBtns.forEach(btn => {
+        const active = btn.dataset.state === state;
+        btn.classList.toggle('bg-primary', active);
+        btn.classList.toggle('text-on-primary', active);
+        btn.classList.toggle('text-on-surface-variant', !active);
+      });
+
+      formView.classList.toggle('hidden', state === 'confirmed');
+      confirmedView.classList.toggle('hidden', state !== 'confirmed');
+      errorBanner.classList.toggle('hidden', state !== 'error');
+
+      const showInvalid = state === 'invalid';
+      nameError.classList.toggle('hidden', !showInvalid);
+      emailError.classList.toggle('hidden', !showInvalid);
+      nameInput.setAttribute('aria-invalid', String(showInvalid));
+      emailInput.setAttribute('aria-invalid', String(showInvalid));
+      nameInput.classList.toggle('border-terracotta-ink', showInvalid);
+      emailInput.classList.toggle('border-terracotta-ink', showInvalid);
+    }
+
+    stateBtns.forEach(btn => {
+      btn.addEventListener('click', () => setScreenState(btn.dataset.state));
+    });
+
+    document.getElementById('booking-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const validName = nameInput.value.trim().length >= 2;
+      const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput.value.trim());
+      if (!validName || !validEmail) {
+        setScreenState('invalid');
+        nameError.classList.toggle('hidden', validName);
+        emailError.classList.toggle('hidden', validEmail);
+        return;
+      }
+      setScreenState('confirmed');
+    });
+  </script>
+
+
+</body></html>

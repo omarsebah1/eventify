@@ -1,0 +1,6 @@
+{
+  "name": "Eventify",
+  "description": "An editorial event discovery and ticket booking web application.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

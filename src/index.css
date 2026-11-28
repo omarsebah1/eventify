@@ -1,0 +1,25 @@
+@import "tailwindcss";
+
+:root {
+  --color-limestone: #F3F0E8;
+  --color-deep-petrol: #203B3A;
+  --color-terracotta: #C66B4E;
+  --color-eucalyptus: #C7D0C2;
+  --color-charcoal: #272B29;
+}
+
+@theme {
+  --color-limestone: #F3F0E8;
+  --color-deep-petrol: #203B3A;
+  --color-terracotta: #C66B4E;
+  --color-eucalyptus: #C7D0C2;
+  --color-charcoal: #272B29;
+  --font-display: "DM Serif Display", serif;
+  --font-body: "Manrope", sans-serif;
+}
+
+body {
+  background-color: var(--color-limestone);
+  color: var(--color-charcoal);
+  font-family: var(--font-body);
+}
