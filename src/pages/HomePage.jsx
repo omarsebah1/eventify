@@ -120,7 +120,10 @@ export default function HomePage() {
               </div>
             </form>
 
-            <p className="text-[13px] leading-[20px] tracking-[0.1px] text-[#474741]">
+            <p
+              aria-live="polite"
+              className="text-[13px] leading-[20px] tracking-[0.1px] text-[#474741]"
+            >
               {feedbackText}
             </p>
           </div>
@@ -148,13 +151,13 @@ export default function HomePage() {
       </section>
 
       {/* CATEGORIES */}
-      <section id="categories" className="pb-12">
+      <section id="categories" className="scroll-mt-6 pb-12">
         <div
           role="tablist"
           aria-label="Event categories"
           className="flex items-center gap-8 border-b border-[#C9C6BF] overflow-x-auto"
         >
-          {CATEGORIES.map((tab) => {
+          {CATEGORIES.map((tab, index) => {
             const isActive = selectedCategory === tab.id;
             return (
               <button
@@ -162,7 +165,18 @@ export default function HomePage() {
                 role="tab"
                 type="button"
                 aria-selected={isActive}
+                tabIndex={isActive ? 0 : -1}
                 onClick={() => setSelectedCategory(tab.id)}
+                onKeyDown={(e) => {
+                  if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+                    e.preventDefault();
+                    const nextIndex =
+                      e.key === 'ArrowRight'
+                        ? (index + 1) % CATEGORIES.length
+                        : (index - 1 + CATEGORIES.length) % CATEGORIES.length;
+                    setSelectedCategory(CATEGORIES[nextIndex].id);
+                  }
+                }}
                 className={`pb-3.5 border-b-2 text-[14px] leading-[20px] font-semibold tracking-[0.15px] whitespace-nowrap transition-colors duration-150 ease-out cursor-pointer ${
                   isActive
                     ? 'border-[#C66B4E] text-[#272B29]'

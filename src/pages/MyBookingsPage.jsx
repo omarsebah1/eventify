@@ -88,13 +88,13 @@ export default function MyBookingsPage() {
   };
 
   return (
-    <section className="py-2 sm:py-4">
+    <section className="pt-12 pb-20">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <h1 className="font-[family-name:var(--font-display)] text-3xl tracking-tight text-[var(--color-charcoal)] sm:text-4xl">
+        <div className="flex flex-col gap-2">
+          <h1 className="font-[family-name:var(--font-display)] text-[30px] leading-[36px] md:text-[44px] md:leading-[50px] tracking-[-0.25px] md:tracking-[-0.5px] font-normal text-[#272B29]">
             My Bookings
           </h1>
-          <p className="mt-1.5 text-sm text-[var(--color-charcoal)]/70">
+          <p className="text-[17px] leading-[27px] text-[#474741]">
             Keep track of the experiences you&apos;ve booked.
           </p>
         </div>
@@ -102,7 +102,7 @@ export default function MyBookingsPage() {
         <button
           type="button"
           onClick={() => setPreviewEmpty((prev) => !prev)}
-          className="self-start cursor-pointer rounded-sm border border-black/15 bg-white/75 px-3.5 py-2 text-xs font-semibold text-[var(--color-charcoal)] transition-colors hover:bg-white sm:self-auto"
+          className="self-start cursor-pointer rounded-[4px] border border-[#C9C6BF] bg-white px-3.5 py-2 text-[12px] leading-[16px] font-semibold tracking-[0.4px] text-[#474741] transition-colors hover:text-[#272B29] hover:border-[#203B3A] sm:self-auto"
         >
           {previewEmpty ? 'Back to Bookings' : 'Preview Empty State'}
         </button>
@@ -111,9 +111,9 @@ export default function MyBookingsPage() {
       <div
         role="tablist"
         aria-label="Filter bookings by status"
-        className="mt-8 flex items-center gap-6 overflow-x-auto border-b border-black/10"
+        className="mt-8 flex items-center gap-8 overflow-x-auto border-b border-[#C9C6BF]"
       >
-        {FILTERS.map((filter) => {
+        {FILTERS.map((filter, index) => {
           const isActive = activeFilter === filter.key;
           return (
             <button
@@ -121,16 +121,30 @@ export default function MyBookingsPage() {
               type="button"
               role="tab"
               aria-selected={isActive}
+              tabIndex={isActive ? 0 : -1}
               onClick={() => {
                 setActiveFilter(filter.key);
                 if (previewEmpty) {
                   setPreviewEmpty(false);
                 }
               }}
-              className={`-mb-px cursor-pointer whitespace-nowrap border-b-2 pb-3 text-sm transition-colors ${
+              onKeyDown={(e) => {
+                if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+                  e.preventDefault();
+                  const nextIndex =
+                    e.key === 'ArrowRight'
+                      ? (index + 1) % FILTERS.length
+                      : (index - 1 + FILTERS.length) % FILTERS.length;
+                  setActiveFilter(FILTERS[nextIndex].key);
+                  if (previewEmpty) {
+                    setPreviewEmpty(false);
+                  }
+                }
+              }}
+              className={`-mb-px cursor-pointer whitespace-nowrap border-b-2 pb-3.5 text-[14px] leading-[20px] font-semibold tracking-[0.15px] transition-colors ${
                 isActive
-                  ? 'border-[var(--color-terracotta)] font-semibold text-[var(--color-charcoal)]'
-                  : 'border-transparent font-medium text-[var(--color-charcoal)]/60 hover:text-[var(--color-charcoal)]'
+                  ? 'border-[#C66B4E] text-[#272B29]'
+                  : 'border-transparent text-[#474741] hover:text-[#272B29]'
               }`}
             >
               {filter.label}
@@ -140,15 +154,16 @@ export default function MyBookingsPage() {
       </div>
 
       {filteredBookings.length > 0 ? (
-        <div className="divide-y-0">
+        <ul className="mt-8 divide-y divide-[#C9C6BF] border-y border-[#C9C6BF]">
           {filteredBookings.map((booking) => (
-            <BookingCard
-              key={booking.id}
-              booking={booking}
-              onRequestCancel={setBookingToCancel}
-            />
+            <li key={booking.id}>
+              <BookingCard
+                booking={booking}
+                onRequestCancel={setBookingToCancel}
+              />
+            </li>
           ))}
-        </div>
+        </ul>
       ) : (
         <BookingsEmptyState
           activeFilter={activeFilter}

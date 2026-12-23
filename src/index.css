@@ -4,22 +4,45 @@
   --color-limestone: #F3F0E8;
   --color-deep-petrol: #203B3A;
   --color-terracotta: #C66B4E;
+  --color-terracotta-ink: #97472D;
   --color-eucalyptus: #C7D0C2;
   --color-charcoal: #272B29;
+  --color-on-secondary: #1C1C17;
+  --color-surface-container: #E5E2DA;
+  --color-on-surface-variant: #474741;
+  --color-outline: #787771;
+  --color-outline-variant: #C9C6BF;
 }
 
 @theme {
   --color-limestone: #F3F0E8;
   --color-deep-petrol: #203B3A;
   --color-terracotta: #C66B4E;
+  --color-terracotta-ink: #97472D;
   --color-eucalyptus: #C7D0C2;
   --color-charcoal: #272B29;
+  --color-on-secondary: #1C1C17;
+  --color-surface-container: #E5E2DA;
+  --color-on-surface-variant: #474741;
+  --color-outline: #787771;
+  --color-outline-variant: #C9C6BF;
   --font-display: "DM Serif Display", serif;
   --font-body: "Manrope", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background-color: var(--color-limestone);
   color: var(--color-charcoal);
   font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: var(--color-eucalyptus);
+  color: var(--color-deep-petrol);
 }

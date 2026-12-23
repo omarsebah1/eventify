@@ -12,8 +12,8 @@ export default function BookingsEmptyState({ activeFilter, hasAnyBookings, onRes
   const filterLabel = FILTER_LABELS[activeFilter] || 'bookings';
 
   return (
-    <div className="mt-6 flex flex-col items-center justify-center rounded-sm border border-black/10 bg-white/45 px-6 py-16 text-center">
-      <div className="flex h-12 w-12 items-center justify-center rounded-full border border-black/10 bg-[var(--color-limestone)] text-[var(--color-charcoal)]/70">
+    <div className="my-8 flex flex-col items-center justify-center rounded-[4px] border border-[#C9C6BF] bg-white px-6 py-12 text-center">
+      <div className="flex h-12 w-12 items-center justify-center rounded-full border border-[#C9C6BF] bg-[#F3F0E8] text-[#474741]">
         <svg
           className="h-5 w-5"
           viewBox="0 0 24 24"
@@ -33,14 +33,14 @@ export default function BookingsEmptyState({ activeFilter, hasAnyBookings, onRes
         </svg>
       </div>
 
-      <h2 className="mt-4 font-[family-name:var(--font-display)] text-2xl text-[var(--color-charcoal)]">
-        {isFilteredEmpty ? `No ${filterLabel}` : 'No bookings yet'}
+      <h2 className="mt-4 font-[family-name:var(--font-display)] text-[26px] leading-[32px] font-normal text-[#272B29]">
+        {isFilteredEmpty ? `No ${filterLabel}` : 'No bookings here yet'}
       </h2>
 
-      <p className="mt-2 max-w-md text-sm text-[var(--color-charcoal)]/65">
+      <p className="mt-2 max-w-md text-[15px] leading-[23px] text-[#474741] text-pretty">
         {isFilteredEmpty
           ? `You don't have any ${filterLabel} right now. Try switching tabs or explore more events.`
-          : "You haven't booked any experiences yet. Once you reserve tickets, your bookings will appear here."}
+          : 'You have no reservations matching this view. Explore upcoming workshops, meetups, and cultural gatherings.'}
       </p>
 
       <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
@@ -48,7 +48,7 @@ export default function BookingsEmptyState({ activeFilter, hasAnyBookings, onRes
           <button
             type="button"
             onClick={onResetFilter}
-            className="cursor-pointer rounded-sm border border-black/15 bg-white px-5 py-2.5 text-xs font-semibold text-[var(--color-charcoal)] transition-colors hover:bg-black/5"
+            className="cursor-pointer rounded-[4px] border border-[#C9C6BF] bg-white px-5 py-3 text-[14px] leading-[20px] font-semibold tracking-[0.15px] text-[#272B29] transition-colors hover:border-[#203B3A]"
           >
             Show All Bookings
           </button>
@@ -56,9 +56,9 @@ export default function BookingsEmptyState({ activeFilter, hasAnyBookings, onRes
 
         <Link
           to="/"
-          className="inline-flex items-center justify-center rounded-sm bg-[var(--color-terracotta)] px-5 py-2.5 text-xs font-semibold text-white transition-opacity hover:opacity-90"
+          className="inline-flex items-center justify-center rounded-[4px] bg-[#203B3A] px-6 py-3 text-[14px] leading-[20px] font-semibold tracking-[0.15px] text-[#F3F0E8] transition-colors hover:bg-[#272B29]"
         >
-          Discover Events
+          Explore Events
         </Link>
       </div>
     </div>

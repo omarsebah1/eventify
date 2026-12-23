@@ -27,17 +27,17 @@ export default function CancelBookingModal({ booking, onConfirm, onClose }) {
       onClick={onClose}
     >
       <div
-        className="w-full max-w-md rounded-sm border border-black/15 bg-[var(--color-limestone)] p-6 shadow-xl"
+        className="w-full max-w-md rounded-[4px] border border-[#C9C6BF] bg-white p-8 shadow-xl"
         onClick={(event) => event.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-4">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-[var(--color-terracotta)]">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#97472D]">
               Cancel Reservation
             </p>
             <h2
               id="cancel-booking-title"
-              className="mt-1 font-[family-name:var(--font-display)] text-2xl text-[var(--color-charcoal)]"
+              className="mt-1 font-[family-name:var(--font-display)] text-[26px] leading-[32px] font-normal text-[#272B29]"
             >
               Cancel this booking?
             </h2>
@@ -47,7 +47,7 @@ export default function CancelBookingModal({ booking, onConfirm, onClose }) {
             type="button"
             onClick={onClose}
             aria-label="Close dialog"
-            className="cursor-pointer rounded-sm p-1 text-[var(--color-charcoal)]/60 transition-colors hover:bg-black/5 hover:text-[var(--color-charcoal)]"
+            className="cursor-pointer rounded-[4px] p-1 text-[#474741] transition-colors hover:bg-[#E5E2DA] hover:text-[#272B29]"
           >
             <svg
               className="h-4 w-4"
@@ -65,26 +65,26 @@ export default function CancelBookingModal({ booking, onConfirm, onClose }) {
           </button>
         </div>
 
-        <p className="mt-3 text-sm leading-relaxed text-[var(--color-charcoal)]/75">
-          You are about to cancel your booking for{' '}
-          <span className="font-semibold text-[var(--color-charcoal)]">{booking.title}</span>{' '}
-          (<span className="font-medium">{booking.id}</span>). This action cannot be undone.
+        <p className="mt-3 text-[15px] leading-[23px] text-[#474741] text-pretty">
+          Your reserved spot for{' '}
+          <span className="font-semibold text-[#272B29]">{booking.title}</span>{' '}
+          (<span className="font-medium tabular-nums">{booking.id}</span>) will be released and cannot be undone.
         </p>
 
-        <div className="mt-6 flex flex-col-reverse gap-2.5 sm:flex-row sm:justify-end">
+        <div className="mt-6 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
           <button
             type="button"
             onClick={onClose}
-            className="cursor-pointer rounded-sm border border-black/15 bg-white/80 px-4 py-2 text-xs font-semibold text-[var(--color-charcoal)] transition-colors hover:bg-white"
+            className="cursor-pointer rounded-[4px] border border-[#C9C6BF] bg-white px-4 py-2.5 text-[14px] leading-[20px] font-semibold tracking-[0.15px] text-[#272B29] transition-colors hover:border-[#203B3A]"
           >
             Keep Booking
           </button>
           <button
             type="button"
             onClick={() => onConfirm(booking.id)}
-            className="cursor-pointer rounded-sm bg-[var(--color-terracotta)] px-4 py-2 text-xs font-semibold text-white transition-opacity hover:opacity-90"
+            className="cursor-pointer rounded-[4px] bg-[#C66B4E] px-5 py-2.5 text-[14px] leading-[20px] font-semibold tracking-[0.15px] text-[#1C1C17] transition-opacity hover:opacity-90"
           >
-            Yes, Cancel Booking
+            Confirm Cancellation
           </button>
         </div>
       </div>
